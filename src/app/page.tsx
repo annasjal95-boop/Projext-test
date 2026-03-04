@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { Header } from "@/components/HEADER/NAVBAR/navbar";
 import MobileNavbar from "@/components/HEADER/MOBILE/mobile-navbar";
-import Hero from "@/components/hover/hover-cta";
-import Wireframe from "@/components/logo/gambar";
+import Hero from "@/components/HOVER/hover-cta";
+import Wireframe from "@/components/LOGO/gambar";
 import {
   NavbarPage,
   NavbarShell,
