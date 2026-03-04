@@ -1,6 +1,6 @@
 import styled from "styled-components";
-import SidebarNav from "@/components/HEADER/SIDEBAR/SidebarNav";
-import YuroAITools from "@/components/HEADER/WIREFRAME/wirefrema";
+import SidebarNav from "../HEADER/SIDEBAR/sidebar-nav";
+import YuroAITools from "../HEADER/WIREFRAME/wireframe";
 import AIToolsSection from "@/components/HEADER/BOTTOM_FRAME/bottom";
 import {
   BottomFrame,

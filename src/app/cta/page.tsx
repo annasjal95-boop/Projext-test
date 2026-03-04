@@ -1,5 +1,5 @@
 "use client";
-import ProjectButton from "@/components/cta/cta";
+import ProjectButton from "@/components/CTA/cta";
 
 const Page = () => {
   return (

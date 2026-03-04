@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from "react";
-import ProjectButton from '../cta/cta';
+import { useEffect, useState } from 'react';
+import ProjectButton from '../CTA/cta';
 import TestimonialList from '../comments/comment';
 import {
   Container,
@@ -48,7 +48,7 @@ import {
   Article,
   Nav,
   Dot,
-} from './styled-hover';
+} from "./styled-hover";
 
 /* ===============================
    DATA
