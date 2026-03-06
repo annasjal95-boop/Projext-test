@@ -1,10 +1,24 @@
 "use client";
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
-/* =========================================================
-   CONTAINER & SIDEBAR
-========================================================= */
+const fadeInUp = keyframes`
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+`;
+const fadeIn = keyframes`
+  from { opacity: 0; }
+  to   { opacity: 1; }
+`;
+const slideInLeft = keyframes`
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+`;
+const pulse = keyframes`
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+`;
 
+/* ── CONTAINER & SIDEBAR ── */
 export const Container = styled.div({
   position: 'relative',
   width: 'min(398px, 100%)',
@@ -13,12 +27,9 @@ export const Container = styled.div({
   minHeight: '900px',
   height: '100%',
   overflow: 'hidden',
-  background: "url('/bg-blur.png') center/cover no-repeat, #2b2b2b",
-  backgroundBlendMode: 'color-burn, normal',
-
-  '@media (max-width: 1024px)': {
-    maxWidth: '100%',
-  },
+  background: 'transparent',
+  animation: `${fadeIn.getName()} 0.5s ease both`,
+  '@media (max-width: 1024px)': { maxWidth: '100%' },
 });
 
 export const SidebarPanel = styled.div<{ $fullWidth?: boolean }>(({ $fullWidth }) => ({
@@ -27,27 +38,27 @@ export const SidebarPanel = styled.div<{ $fullWidth?: boolean }>(({ $fullWidth }
   height: '492px',
   left: 0,
   top: '70px',
-  background: '#2B2B2B',
+  background: '#1e1e1e',
 }));
 
-/* =========================================================
-   LOGO & LABELS
-========================================================= */
-
+/* ── LOGO & LABELS ── */
 export const Logo = styled.span({
   position: 'absolute',
   width: '40px',
   height: '31px',
   left: '32px',
   top: '19px',
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: "var(--font-switzer), 'Switzer', sans-serif",
+  fontVariationSettings: '"wght" 700',
   fontWeight: 700,
-  fontSize: '18px',
+  fontSize: '17px',
+  letterSpacing: '0.04em',
   lineHeight: '105%',
   display: 'flex',
   alignItems: 'center',
   textAlign: 'center',
-  color: '#b2b2b2',
+  color: '#d0d0d0',
+  animation: `${fadeIn.getName()} 0.4s ease 0.1s both`,
 });
 
 export const Label = styled.p({
@@ -55,30 +66,28 @@ export const Label = styled.p({
   left: '142px',
   top: '592px',
   margin: 0,
-  fontFamily: "'Switzer', sans-serif",
-  fontWeight: 400,
+  fontFamily: "var(--font-switzer), 'Switzer', sans-serif",
+  fontVariationSettings: '"wght" 360',
+  fontWeight: 360,
   fontSize: '10px',
   lineHeight: '170%',
+  letterSpacing: '0.02em',
   display: 'flex',
   alignItems: 'center',
   whiteSpace: 'nowrap',
-  color: '#B8B8B8',
+  color: '#888888',
 });
 
-/* =========================================================
-   DIVIDERS
-========================================================= */
-
+/* ── DIVIDERS ── */
 const VLine = styled.div({
   width: '1px',
   height: '100%',
-  borderLeft: '1.38px dashed rgba(86, 86, 86, 0.9)',
+  borderLeft: '1px dashed rgba(255,255,255,0.08)',
   pointerEvents: 'none',
 });
-
 const HLine = styled.div({
   width: '100%',
-  borderTop: '1.38px dashed rgba(86, 86, 86, 0.9)',
+  borderTop: '1px dashed rgba(255,255,255,0.08)',
   pointerEvents: 'none',
 });
 
@@ -92,7 +101,6 @@ export const Divider = styled.div({
   justifyContent: 'space-between',
   zIndex: 5,
 });
-
 export const DividerLineLeft = styled(VLine)({});
 export const DividerLineRight = styled(VLine)({});
 
@@ -116,7 +124,6 @@ export const RightBorder = styled.div<{ $integrated?: boolean }>(({ $integrated 
   pointerEvents: 'none',
   zIndex: 5,
 }));
-
 export const RightBorderLineLeft = styled(VLine)({});
 export const RightBorderLineRight = styled(VLine)({});
 
@@ -132,13 +139,9 @@ export const BottomDoubleLine = styled.div<{ $fullWidth?: boolean }>(({ $fullWid
   pointerEvents: 'none',
   zIndex: 5,
 }));
-
 export const BottomLine = styled(HLine)({});
 
-/* =========================================================
-   BADGE & TAG BASE
-========================================================= */
-
+/* ── BADGE & TAG BASE ── */
 const HoverCard = styled.div({
   display: 'flex',
   alignItems: 'center',
@@ -148,70 +151,67 @@ const HoverCard = styled.div({
   cursor: 'pointer',
   transition: 'border-color .25s, transform .25s',
   willChange: 'transform',
-  '&:hover': {
-    borderColor: '#7a7a7a',
-    transform: 'translateY(-1px)',
-  },
+  '&:hover': { borderColor: '#7a7a7a', transform: 'translateY(-1px)' },
 });
 
 export const Badge = styled(HoverCard)({
   padding: '6px 12px',
-  gap: '4px',
+  gap: '6px',
   width: '144px',
   height: '32px',
   position: 'absolute',
   left: '141px',
   top: '19px',
+  animation: `${fadeIn.getName()} 0.4s ease 0.15s both`,
 });
 
 export const BadgeDot = styled.div({
-  width: '8px',
-  height: '8px',
+  width: '7px',
+  height: '7px',
   borderRadius: '50%',
   background: 'radial-gradient(#4dcdff 0%, #0791c8 100%)',
+  flexShrink: 0,
+  animation: `${pulse.getName()} 2.5s ease-in-out infinite`,
 });
 
 export const BadgeText = styled.span({
-  fontFamily: "'Switzer', sans-serif",
-  fontWeight: 400,
-  fontSize: '12px',
+  fontFamily: "var(--font-switzer), 'Switzer', sans-serif",
+  fontVariationSettings: '"wght" 380',
+  fontWeight: 380,
+  fontSize: '11.5px',
   lineHeight: '165%',
-  color: '#b8b8b8',
+  letterSpacing: '0.01em',
+  color: '#aaaaaa',
 });
 
 export const TopTime = styled.span({
-  position: "absolute",
-  top: "22px",
-  right: "18px",
-  fontFamily: "'Switzer', sans-serif",
-  fontWeight: 400,
-  fontSize: "12px",
-  lineHeight: "170%",
-  color: "#8A8A8A",
-  zIndex: 6,
-  userSelect: "none",
-});
-
-/* Tags */
-
-export const Tag = styled(HoverCard)({
-  padding: '4px 12px',
-  gap: '8px',
-  height: '25px',
-});
-
-export const TagLabel = styled.span({
-  fontFamily: "'Switzer', sans-serif",
-  fontWeight: 400,
-  fontSize: '10px',
+  position: 'absolute',
+  top: '22px',
+  right: '18px',
+  fontFamily: "var(--font-switzer), 'Switzer', sans-serif",
+  fontVariationSettings: '"wght" 360',
+  fontWeight: 360,
+  fontSize: '11.5px',
+  letterSpacing: '0.025em',
   lineHeight: '170%',
-  color: '#B8B8B8',
+  color: '#666666',
+  zIndex: 6,
+  userSelect: 'none',
+  animation: `${fadeIn.getName()} 0.4s ease 0.2s both`,
 });
 
-/* =========================================================
-   HERO & CONTENT
-========================================================= */
+export const Tag = styled(HoverCard)({ padding: '4px 11px', gap: '8px', height: '25px' });
+export const TagLabel = styled.span({
+  fontFamily: "var(--font-switzer), 'Switzer', sans-serif",
+  fontVariationSettings: '"wght" 380',
+  fontWeight: 380,
+  fontSize: '10px',
+  letterSpacing: '0.02em',
+  lineHeight: '170%',
+  color: '#A0A0A0',
+});
 
+/* ── HERO & CONTENT ── */
 export const HeroWrapper = styled.div({
   display: 'flex',
   flexDirection: 'column',
@@ -222,230 +222,105 @@ export const HeroWrapper = styled.div({
   height: 'auto',
   left: '32px',
   top: '106px',
+  animation: `${fadeInUp.getName()} 0.45s cubic-bezier(0.22, 1, 0.36, 1) both`,
 });
 
-export const HeadlineBlock = styled.div({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '26px',
-  width: '340px',
-  height: '327px',
-});
+export const HeadlineBlock = styled.div({ display: 'flex', flexDirection: 'column', gap: '26px', width: '340px', height: '327px' });
 
 export const HeadlineText = styled.h1({
   margin: 0,
-  fontFamily: "'Switzer', sans-serif",
-  fontWeight: 300,
-  fontSize: '38px',
-  lineHeight: '110%',
-  color: '#858585',
-  letterSpacing: '-0.02em',
+  fontFamily: "var(--font-switzer), 'Switzer', sans-serif",
+  fontVariationSettings: '"wght" 280',
+  fontWeight: 280,
+  fontSize: '37px',
+  lineHeight: '112%',
+  color: '#707070',
+  letterSpacing: '-0.025em',
 });
 
 export const HeadlineEmphasis = styled.span({
   fontStyle: 'italic',
-  color: '#e4e4e4',
+  fontVariationSettings: '"wght" 300',
+  color: '#e8e8e8',
+  letterSpacing: '-0.03em',
 });
 
-export const CTABlock = styled.div({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '32px',
-  width: '340px',
-  height: '138px',
-});
+export const CTABlock = styled.div({ display: 'flex', flexDirection: 'column', gap: '28px', width: '340px', height: '138px' });
 
 export const StoryBlock = styled.div({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "flex-start",
-  gap: "24px",
-  width: "335px",
-  height: "438px",
+  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '28px', width: '335px', height: '438px',
 });
 
 export const StoryParagraph = styled.p({
-  margin: 0,
-  width: "335px",
-  height: "372px",
-  fontFamily: "'Switzer', sans-serif",
-  fontWeight: 300,
-  fontSize: "26px",
-  lineHeight: "120%",
-  letterSpacing: "-0.02em",
-  color: "#ffffff",
+  margin: 0, width: '335px', height: '372px',
+  fontFamily: "var(--font-switzer), 'Switzer', sans-serif",
+  fontVariationSettings: '"wght" 280', fontWeight: 280, fontSize: '25px', lineHeight: '128%', letterSpacing: '-0.025em', color: '#e8e8e8',
 });
 
-export const PricingBlock = styled.div({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "flex-start",
-  gap: "26px",
-  width: "342px",
-  height: "290px",
-});
+export const PricingBlock = styled.div({ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '26px', width: '342px', height: '290px' });
 
 export const PricingTitle = styled.h2({
-  margin: 0,
-  width: "342px",
-  fontFamily: "'Switzer', sans-serif",
-  fontStyle: "italic",
-  fontWeight: 300,
-  fontSize: "28px",
-  lineHeight: "120%",
-  color: "#f0f0f0",
+  margin: 0, width: '342px',
+  fontFamily: "var(--font-switzer), 'Switzer', sans-serif",
+  fontVariationSettings: '"wght" 280', fontStyle: 'italic', fontWeight: 280, fontSize: '28px', lineHeight: '120%', letterSpacing: '-0.02em', color: '#f0f0f0',
 });
 
 export const PricingList = styled.ul({
-  margin: 0,
-  paddingLeft: "28px",
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "flex-start",
-  gap: "12px",
-  width: "342px",
-  minHeight: "160px",
-  color: "#ffffff",
-  fontFamily: "'Switzer', sans-serif",
-  fontWeight: 300,
-  fontSize: "28px",
-  lineHeight: "120%",
+  margin: 0, paddingLeft: '28px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '10px', width: '342px', minHeight: '160px',
+  color: '#c8c8c8', fontFamily: "var(--font-switzer), 'Switzer', sans-serif", fontVariationSettings: '"wght" 300', fontWeight: 300, fontSize: '26px', lineHeight: '124%', letterSpacing: '-0.02em',
 });
 
-export const PricingItem = styled.li({
-  width: "342px",
-});
+export const PricingItem = styled.li({ width: '342px' });
 
 export const PricingLink = styled.a({
-  fontFamily: "'Switzer', sans-serif",
-  fontSize: "12px",
-  lineHeight: "170%",
-  color: "#ffffff",
-  textDecoration: "underline",
-  width: "fit-content",
+  fontFamily: "var(--font-switzer), 'Switzer', sans-serif", fontVariationSettings: '"wght" 380',
+  fontSize: '12px', lineHeight: '170%', letterSpacing: '0.01em', color: '#888888',
+  textDecoration: 'underline', textUnderlineOffset: '3px', width: 'fit-content',
+  transition: 'color 0.2s ease', '&:hover': { color: '#ffffff' },
 });
 
-export const PricingCTAWrap = styled.div({
-  width: "342px",
-  height: "44px",
-});
+export const PricingCTAWrap = styled.div({ width: '342px', height: '44px' });
 
-/* =========================================================
-   TAGS COLUMN
-========================================================= */
+/* ── TAGS COLUMN ── */
+export const TagsColumn = styled.div({ display: 'flex', flexDirection: 'column', gap: '16px', width: '340px', height: '66px' });
+export const TagRow = styled.div({ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '10px', width: '340px', height: '25px' });
 
-export const TagsColumn = styled.div({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '16px',
-  width: '340px',
-  height: '66px',
-});
-
-export const TagRow = styled.div({
-  display: 'flex',
-  flexDirection: 'row',
-  alignItems: 'center',
-  gap: '10px',
-  width: '340px',
-  height: '25px',
-});
-
-/* =========================================================
-   LOGOS & MORE PILL
-========================================================= */
-
+/* ── LOGOS ── */
 export const LogoBase = styled.div<{ $width: string; $height: string; $src: string }>(
   ({ $width, $height, $src }) => ({
-    width: $width,
-    height: $height,
+    width: $width, height: $height,
     background: `url(${$src}) center/contain no-repeat`,
-    backgroundSize: 'contain',
-    backgroundPosition: 'center',
-    backgroundRepeat: 'no-repeat',
     flex: 'none',
   })
 );
 
 export const LogosSection = styled.div({
-  display: 'flex',
-  flexDirection: 'column',
-  width: '340px',
-  height: '64px',
+  display: 'flex', flexDirection: 'column', width: '340px', height: '64px',
+  animation: `${slideInLeft.getName()} 0.5s ease 0.2s both`,
 });
 
-export const LogoRow = styled.div({
-  display: 'flex',
-  flexDirection: 'row',
-  alignItems: 'center',
-  gap: '12px',
-  width: '340px',
-  height: '32px',
-});
+export const LogoRow = styled.div({ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '12px', width: '340px', height: '32px' });
 
-export const MorePill = styled(HoverCard)({
-  borderRadius: '1000px',
-  padding: '0px 9px',
-  gap: '8px',
-  width: '62px',
-  height: '17px',
-});
-
-export const MorePillInner = styled.div({
-  display: 'flex',
-  justifyContent: 'center',
-  alignItems: 'center',
-  width: '44px',
-  height: '17px',
-});
-
+export const MorePill = styled(HoverCard)({ borderRadius: '1000px', padding: '0px 9px', gap: '8px', width: '62px', height: '17px' });
+export const MorePillInner = styled.div({ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '44px', height: '17px' });
 export const MorePillLabel = styled.span({
-  width: '44px',
-  height: '17px',
-  fontFamily: "'Switzer', sans-serif",
-  fontWeight: 400,
-  fontSize: '10px',
-  lineHeight: '170%',
-  color: '#B8B8B8',
+  width: '44px', height: '17px',
+  fontFamily: "var(--font-switzer), 'Switzer', sans-serif", fontVariationSettings: '"wght" 380', fontWeight: 380,
+  fontSize: '10px', letterSpacing: '0.02em', lineHeight: '170%', color: '#A0A0A0',
 });
 
-/* =========================================================
-   WALL OF LOVE
-========================================================= */
-
+/* ── WALL OF LOVE ── */
 export const Section = styled.section({
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  gap: '18px',
-  position: 'absolute',
-  width: '340px',
-  height: '206px',
-  left: '32px',
-  top: '627px',
+  display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px',
+  position: 'absolute', width: '340px', height: '206px', left: '32px', top: '627px',
+  animation: `${fadeInUp.getName()} 0.5s ease 0.3s both`,
 });
-
-export const Article = styled.article({
-  display: 'flex',
-  justifyContent: 'center',
-  alignItems: 'center',
-  width: '340px',
-  height: '182px',
-  overflow: 'hidden',
-});
-
-export const Nav = styled.nav({
-  display: 'flex',
-  flexDirection: 'row',
-  alignItems: 'center',
-  gap: '8px',
-  width: '76px',
-  height: '6px',
-});
-
+export const Article = styled.article({ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '340px', height: '182px', overflow: 'hidden' });
+export const Nav = styled.nav({ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '6px', width: '76px', height: '6px' });
 export const Dot = styled.span<{ $active?: boolean }>(({ $active }) => ({
-  width: '6px',
+  width: $active ? '14px' : '6px',
   height: '6px',
-  borderRadius: '50%',
-  background: $active ? '#ADADAD' : '#414141',
+  borderRadius: '3px',
+  background: $active ? '#888888' : '#333333',
+  transition: 'width 0.3s ease, background 0.3s ease',
 }));

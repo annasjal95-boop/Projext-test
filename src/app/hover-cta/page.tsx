@@ -1,9 +1,9 @@
-import HoverSection from "@/components/hover/hover-cta";
+import Hero from "@/components/hover/hover-cta";
 
 const Page = () => {
   return (
     <main>
-      <HoverSection />
+      <Hero />
     </main>
   );
 };

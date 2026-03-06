@@ -1,4 +1,5 @@
 "use client";
+import { FONT } from '@/fonts';
 import styled from 'styled-components';
 
 export const CardWrapper = styled.div({
@@ -7,13 +8,18 @@ export const CardWrapper = styled.div({
   flexDirection: "row",
   justifyContent: "center",
   alignItems: "center",
-  padding: "16px",
+  padding: "18px",
   gap: "10px",
   width: "340px",
   height: "200px",
-  background: "radial-gradient(50% 50% at 50% 50%, #333333 0%, #272727 100%), url('/bg-blur.png')",
-  border: "1px dashed #474747",
-  borderRadius: "2px",
+  background: "radial-gradient(60% 60% at 50% 40%, #2a2a2a 0%, #1e1e1e 100%)",
+  border: "1px dashed rgba(255,255,255,0.08)",
+  borderRadius: "4px",
+  transition: "border-color 0.25s ease",
+
+  "&:hover": {
+    borderColor: "rgba(255,255,255,0.16)",
+  },
 });
 
 export const CardInner = styled.div({
@@ -21,7 +27,7 @@ export const CardInner = styled.div({
   flexDirection: "column",
   alignItems: "flex-start",
   padding: "0px",
-  gap: "20px",
+  gap: "18px",
   width: "308px",
   height: "168px",
   flex: "none",
@@ -35,7 +41,7 @@ export const CardContent = styled.div({
   flexDirection: "column",
   alignItems: "flex-start",
   padding: "0px",
-  gap: "16px",
+  gap: "14px",
   width: "308px",
   flex: "none",
   order: 0,
@@ -45,12 +51,14 @@ export const CardContent = styled.div({
 
 export const CardQuote = styled.p<{ $size?: number }>(({ $size }) => ({
   width: "308px",
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
+  fontVariationSettings: '"wght" 300',
   fontStyle: "normal",
   fontWeight: 300,
-  fontSize: `${$size ?? 16}px`,
-  lineHeight: "125%",
-  color: "#ffffff",
+  fontSize: `${$size ?? 15}px`,
+  lineHeight: "130%",
+  letterSpacing: "-0.01em",
+  color: "#d8d8d8",
   flex: "none",
   order: 0,
   alignSelf: "stretch",
@@ -63,7 +71,7 @@ export const CardAuthor = styled.div({
   flexDirection: "row",
   alignItems: "center",
   padding: "0px",
-  gap: "12px",
+  gap: "10px",
   width: "308px",
   height: "46px",
   flex: "none",
@@ -73,8 +81,8 @@ export const CardAuthor = styled.div({
 });
 
 export const AuthorAvatar = styled.div<{ $src?: string }>(({ $src }) => ({
-  width: "36px",
-  height: "36px",
+  width: "34px",
+  height: "34px",
   borderRadius: "50%",
   background: $src
     ? `url('${$src}') center/cover no-repeat`
@@ -82,6 +90,7 @@ export const AuthorAvatar = styled.div<{ $src?: string }>(({ $src }) => ({
   flex: "none",
   order: 0,
   flexGrow: 0,
+  border: "1px solid rgba(255,255,255,0.08)",
 }));
 
 export const AuthorInfo = styled.div({
@@ -99,13 +108,14 @@ export const AuthorInfo = styled.div({
 export const AuthorName = styled.span({
   width: "260px",
   height: "26px",
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
+  fontVariationSettings: '"wght" 440',
   fontStyle: "normal",
-  fontWeight: 300,
-  fontSize: "16px",
+  fontWeight: 440,
+  fontSize: "14px",
   lineHeight: "145%",
-  letterSpacing: "0.0025em",
-  color: "#ffffff",
+  letterSpacing: "0.005em",
+  color: "#eeeeee",
   flex: "none",
   order: 0,
   alignSelf: "stretch",
@@ -115,13 +125,14 @@ export const AuthorName = styled.span({
 export const AuthorRole = styled.span({
   width: "260px",
   height: "20px",
-  fontFamily: "'Switzer', sans-serif",
+  fontFamily: FONT.switzer,
+  fontVariationSettings: '"wght" 360',
   fontStyle: "normal",
-  fontWeight: 300,
-  fontSize: "14px",
+  fontWeight: 360,
+  fontSize: "12px",
   lineHeight: "145%",
-  letterSpacing: "0.0025em",
-  color: "#8e8e8e",
+  letterSpacing: "0.01em",
+  color: "#666666",
   flex: "none",
   order: 1,
   alignSelf: "stretch",

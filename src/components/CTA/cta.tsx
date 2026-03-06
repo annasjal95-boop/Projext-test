@@ -13,19 +13,32 @@ import {
   IconMailbox,
 } from './styled';
 
+const CONTACT_EMAIL = 'aanragil@gmail.com';
+const MAIL_SUBJECT  = 'Project Inquiry';
+
 type ProjectButtonProps = {
   fullWidth?: boolean;
 };
 
-const ProjectButton = ({ fullWidth = false }: ProjectButtonProps) => {
-  const [status, setStatus] = useState(true);
+export const ProjectButton = ({ fullWidth = false }: ProjectButtonProps) => {
+  const [active, setActive] = useState(false);
+
+  const handleClick = () => {
+    setActive(true);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(MAIL_SUBJECT)}`;
+
+    // Reset visual state setelah 2 detik
+    setTimeout(() => setActive(false), 2000);
+  };
 
   return (
     <Section $fullWidth={fullWidth}>
       <Button
-        $status={status}
+        $status={!active}
         $fullWidth={fullWidth}
-        onClick={() => setStatus(!status)}
+        onClick={handleClick}
+        role="link"
+        aria-label="Start a project — opens email client"
       >
         <AvatarWrapper>
           <AvatarCircle />
@@ -33,10 +46,10 @@ const ProjectButton = ({ fullWidth = false }: ProjectButtonProps) => {
           <AvatarOverlay />
         </AvatarWrapper>
         <Row $fullWidth={fullWidth}>
-          <Label $status={status} $fullWidth={fullWidth}>
-            Start a project
+          <Label $status={!active} $fullWidth={fullWidth}>
+            {active ? 'Opening...' : 'Start a project'}
           </Label>
-          <IconMailbox $status={status} />
+          <IconMailbox $status={!active} />
         </Row>
       </Button>
     </Section>

@@ -1,5 +1,6 @@
 'use client';
 
+import { forwardRef } from 'react';
 import {
   CardWrapper,
   CardInner,
@@ -22,7 +23,7 @@ interface TestimonialProps {
   avatar?: string;
 }
 
-const testimonials: TestimonialProps[] = [
+export const testimonials: TestimonialProps[] = [
   {
     quote: 'Aan has excellent taste in visual design, his works will please your eyes at first sight.',
     fontSize: 20,
@@ -52,7 +53,7 @@ const testimonials: TestimonialProps[] = [
     avatar: '/testimonials/abid-bagus.png',
   },
   {
-    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product',
+    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product.',
     fontSize: 16,
     name: 'Nayaka Yoga',
     role: 'Ai Assistenku Founder',
@@ -65,60 +66,73 @@ const testimonials: TestimonialProps[] = [
     role: 'Product Design Lead',
   },
   {
-    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product',
+    quote: 'Aan delivered a complete redesign that felt both modern and true to our brand. The attention to micro-interactions and transitions made the product feel premium from day one.',
     fontSize: 16,
     name: 'Zenko G',
     role: 'Regentech Founder',
   },
   {
-    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product',
+    quote: 'The quality of work is outstanding — clean systems, well-documented components, and design decisions that actually hold up in engineering handoff. A rare combination.',
     fontSize: 16,
     name: 'Michael Liem',
     role: 'VP Design of Ajaib',
   },
   {
-    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product',
+    quote: 'Aan brings both strong visual craft and strategic thinking to the table. He understands the business context behind every design decision, which makes collaboration seamless.',
     fontSize: 16,
     name: 'Tiavita Herdiana',
     role: 'Design Manager of Ajaib',
   },
   {
-    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product',
+    quote: 'From wireframe to final polish, every step felt intentional. Aan is the kind of designer who elevates the whole team just by being in the room.',
     fontSize: 16,
     name: 'Adri Muhammad',
     role: 'Founder of SagetLab',
   },
 ];
 
-const TestimonialCard = ({ quote, fontSize, name, role, avatar }: TestimonialProps) => {
-  return (
-    <CardSnap>
-      <CardWrapper>
-        <CardInner>
-          <CardContent>
-            <CardQuote $size={fontSize}>{quote}</CardQuote>
-          </CardContent>
-          <CardAuthor>
-            <AuthorAvatar $src={avatar} />
-            <AuthorInfo>
-              <AuthorName>{name}</AuthorName>
-              <AuthorRole>{role}</AuthorRole>
-            </AuthorInfo>
-          </CardAuthor>
-        </CardInner>
-      </CardWrapper>
-    </CardSnap>
-  );
+const TestimonialCard = ({ quote, fontSize, name, role, avatar }: TestimonialProps) => (
+  <CardSnap>
+    <CardWrapper>
+      <CardInner>
+        <CardContent>
+          <CardQuote $size={fontSize}>{quote}</CardQuote>
+        </CardContent>
+        <CardAuthor>
+          <AuthorAvatar $src={avatar} />
+          <AuthorInfo>
+            <AuthorName>{name}</AuthorName>
+            <AuthorRole>{role}</AuthorRole>
+          </AuthorInfo>
+        </CardAuthor>
+      </CardInner>
+    </CardWrapper>
+  </CardSnap>
+);
+
+type TestimonialListProps = {
+  onScroll?: (index: number) => void;
 };
 
-const TestimonialList = () => {
-  return (
-    <ScrollContainer>
-      {testimonials.map((item, index) => (
-        <TestimonialCard key={index} {...item} />
-      ))}
-    </ScrollContainer>
-  );
-};
+const TestimonialList = forwardRef<HTMLDivElement, TestimonialListProps>(
+  ({ onScroll }, ref) => {
+    const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+      const el = e.currentTarget;
+      const cardWidth = el.scrollWidth / testimonials.length;
+      const index = Math.round(el.scrollLeft / cardWidth);
+      onScroll?.(index);
+    };
+
+    return (
+      <ScrollContainer ref={ref} onScroll={handleScroll}>
+        {testimonials.map((item, index) => (
+          <TestimonialCard key={index} {...item} />
+        ))}
+      </ScrollContainer>
+    );
+  }
+);
+
+TestimonialList.displayName = 'TestimonialList';
 
 export default TestimonialList;

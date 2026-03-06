@@ -1,4 +1,5 @@
 "use client";
+import { FONT } from '@/fonts';
 import styled from 'styled-components';
 
 type ButtonSizeProps = {
@@ -91,9 +92,11 @@ export const Label = styled.span<{ $status?: boolean; $fullWidth?: boolean }>(
   ({ $status, $fullWidth }) => ({
   width: $fullWidth ? '89px' : '79px',
   height: $fullWidth ? '24px' : '20px',
-  fontFamily: "'Switzer', sans-serif",
-  fontWeight: 400,
-  fontSize: $fullWidth ? '14px' : '12px',
+  fontFamily: FONT.switzer,
+  fontVariationSettings: '"wght" 440',
+  fontWeight: 440,
+  fontSize: $fullWidth ? '13.5px' : '12px',
+  letterSpacing: '0.005em',
   lineHeight: '170%',
   display: 'flex',
   alignItems: 'center',

@@ -61,11 +61,11 @@ export const Header = ({ activeMenu, onMenuSelect, onMenuHover }: HeaderProps) =
         </MenuItems>
 
         <SocialIcons>
-          <IconLinkedin $src="/icons/linkedin.png" />
-          <IconTwitter $src="/icons/twitter.png" />
-          <IconInstagram $src="/icons/Vector.png" />
-          <IconDribbble $src="/icons/dribbble.png" />
-          <IconBehance $src="/icons/behance.png" />
+          <IconLinkedin $src="/icons/linkedin.png"  href="https://linkedin.com/in/aanragil"  aria-label="LinkedIn"  target="_blank" rel="noopener noreferrer" />
+          <IconTwitter  $src="/icons/twitter.png"   href="https://twitter.com/aanragil"      aria-label="Twitter"   target="_blank" rel="noopener noreferrer" />
+          <IconInstagram $src="/icons/Vector.png"   href="https://instagram.com/aanragil"    aria-label="Instagram" target="_blank" rel="noopener noreferrer" />
+          <IconDribbble $src="/icons/dribbble.png"  href="https://dribbble.com/aanragil"     aria-label="Dribbble"  target="_blank" rel="noopener noreferrer" />
+          <IconBehance  $src="/icons/behance.png"   href="https://behance.net/aanragil"      aria-label="Behance"   target="_blank" rel="noopener noreferrer" />
         </SocialIcons>
       </Navbar>
     </NavbarBackground>

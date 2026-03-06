@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import HeroPage from "@/components/HERO/hero";
 import { Header } from "@/components/HEADER/NAVBAR/navbar";
 import MobileNavbar from "@/components/HEADER/MOBILE/mobile-navbar";
 import Hero from "@/components/hover/hover-cta";
 import Wireframe from "@/components/logo/gambar";
+import { BgBlurProvider } from "@/components/bg-blur-provider";
 import {
   NavbarPage,
   NavbarShell,
@@ -14,18 +17,19 @@ import {
   MobileShell,
 } from "../components/HEADER/NAVBAR/styled-navbar";
 
-export default function Home() {
+/* =========================================================
+   PORTFOLIO SECTION (existing two-column layout)
+========================================================= */
+function PortfolioContent() {
   const [activeMenu, setActiveMenu] = useState("Projects");
   const [hoverMenu, setHoverMenu] = useState<string | null>(null);
-  const [forcedView] = useState<string | null>(() => {
-    if (typeof window === "undefined") return null;
-    const params = new URLSearchParams(window.location.search);
-    return params.get("view");
-  });
+  const searchParams = useSearchParams();
+  const forcedView = searchParams.get("view");
 
   const currentView = forcedView ?? hoverMenu ?? activeMenu;
 
   return (
+    <BgBlurProvider>
     <NavbarPage>
       <NavbarShell>
         <HeroCol>
@@ -48,5 +52,21 @@ export default function Home() {
         <MobileNavbar />
       </MobileShell>
     </NavbarPage>
+    </BgBlurProvider>
+  );
+}
+
+/* =========================================================
+   HOME PAGE — Hero first, portfolio below, scroll between
+========================================================= */
+export default function Home() {
+  return (
+    <>
+
+      {/* ── Section 2: Portfolio content ── */}
+      <Suspense fallback={null}>
+        <PortfolioContent />
+      </Suspense>
+    </>
   );
 }

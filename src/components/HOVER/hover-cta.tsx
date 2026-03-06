@@ -136,7 +136,7 @@ const Hero = ({ integrated = false, view = "Projects" }: HeroProps) => {
       </RightBorder>
 
       {/* ================= HERO CONTENT ================= */}
-      <HeroWrapper>
+      <HeroWrapper key={view}>
         {view === "About" ? (
           <StoryBlock>
             <StoryParagraph>
@@ -153,9 +153,9 @@ const Hero = ({ integrated = false, view = "Projects" }: HeroProps) => {
           <PricingBlock>
             <PricingTitle>Simple pricing for you.</PricingTitle>
             <PricingList>
-              <PricingItem>$1.000 for landing page</PricingItem>
-              <PricingItem>$2.000 for up to 7 page</PricingItem>
-              <PricingItem>Start $4.000 for end to end app design</PricingItem>
+              <PricingItem>$1,000 for landing page</PricingItem>
+              <PricingItem>$2,000 for up to 7 pages</PricingItem>
+              <PricingItem>Starting at $4,000 for end-to-end app design</PricingItem>
             </PricingList>
             <PricingCTAWrap>
               <ProjectButton />
@@ -206,7 +206,12 @@ const Hero = ({ integrated = false, view = "Projects" }: HeroProps) => {
                   ))}
 
                   {ri === 1 && (
-                    <MorePill>
+                    <MorePill
+                      as="a"
+                      href="/clients"
+                      aria-label="View all clients"
+                      style={{ textDecoration: 'none' }}
+                    >
                       <MorePillInner>
                         <MorePillLabel>20+ more</MorePillLabel>
                       </MorePillInner>
@@ -238,4 +243,3 @@ const Hero = ({ integrated = false, view = "Projects" }: HeroProps) => {
 };
 
 export default Hero;
-

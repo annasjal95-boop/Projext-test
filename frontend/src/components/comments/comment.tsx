@@ -12,7 +12,7 @@ import {
   AuthorRole,
   ScrollContainer,
   CardSnap,
-} from './styled-coment';
+} from './styled-comment';
 
 interface TestimonialProps {
   quote: string;
@@ -52,7 +52,7 @@ const testimonials: TestimonialProps[] = [
     avatar: '/testimonials/abid-bagus.png',
   },
   {
-    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product',
+    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product.',
     fontSize: 16,
     name: 'Nayaka Yoga',
     role: 'Ai Assistenku Founder',
@@ -65,25 +65,25 @@ const testimonials: TestimonialProps[] = [
     role: 'Product Design Lead',
   },
   {
-    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product',
+    quote: 'Aan delivered a complete redesign that felt both modern and true to our brand. The attention to micro-interactions and transitions made the product feel premium from day one.',
     fontSize: 16,
     name: 'Zenko G',
     role: 'Regentech Founder',
   },
   {
-    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product',
+    quote: 'The quality of work is outstanding — clean systems, well-documented components, and design decisions that actually hold up in engineering handoff. A rare combination.',
     fontSize: 16,
     name: 'Michael Liem',
     role: 'VP Design of Ajaib',
   },
   {
-    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product',
+    quote: 'Aan brings both strong visual craft and strategic thinking to the table. He understands the business context behind every design decision, which makes collaboration seamless.',
     fontSize: 16,
     name: 'Tiavita Herdiana',
     role: 'Design Manager of Ajaib',
   },
   {
-    quote: 'His design boosted my conversion rate by up to 30% just one week after launching the redesign. 100% recommended. Will use his service again for my next product',
+    quote: 'From wireframe to final polish, every step felt intentional. Aan is the kind of designer who elevates the whole team just by being in the room.',
     fontSize: 16,
     name: 'Adri Muhammad',
     role: 'Founder of SagetLab',

@@ -6,8 +6,7 @@ export const MobilePage = styled.section({
   width: "min(390px, 100%)",
   minHeight: "1814px",
   margin: "0 auto",
-  background: "url('/bg-blur.png') center/cover no-repeat, #2b2b2b",
-  backgroundBlendMode: "color-burn, normal",
+  background: "transparent",
   borderLeft: "1px dashed rgba(62, 62, 62, 0.95)",
   borderRight: "1px dashed rgba(62, 62, 62, 0.95)",
 
@@ -151,8 +150,8 @@ export const ProjectButton = styled.button<{ $active?: boolean }>(({ $active }) 
   padding: "8px 12px 8px 8px",
   cursor: "pointer",
   background: $active
-    ? "linear-gradient(113.77deg, rgba(117,117,117,0.2) 11.21%, rgba(255,255,255,0.2) 36.1%, rgba(117,117,117,0.2) 63.51%), url('/bg-blur.png'), linear-gradient(0deg, rgba(0,171,238,0.9), rgba(0,171,238,0.9)), linear-gradient(90deg, rgba(240,240,240,0.2) 0%, rgba(255,255,255,0.2) 100%)"
-    : "linear-gradient(113.77deg, rgba(117,117,117,0.2) 11.21%, rgba(255,255,255,0.2) 36.1%, rgba(117,117,117,0.2) 63.51%), url('/bg-blur.png'), linear-gradient(0deg, rgba(255,255,255,0.9), rgba(255,255,255,0.9)), linear-gradient(90deg, rgba(240,240,240,0.2) 0%, rgba(255,255,255,0.2) 100%)",
+    ? "linear-gradient(113.77deg, rgba(117,117,117,0.2) 11.21%, rgba(255,255,255,0.2) 36.1%, rgba(117,117,117,0.2) 63.51%), url('/bg-blur.webp'), linear-gradient(0deg, rgba(0,171,238,0.9), rgba(0,171,238,0.9)), linear-gradient(90deg, rgba(240,240,240,0.2) 0%, rgba(255,255,255,0.2) 100%)"
+    : "linear-gradient(113.77deg, rgba(117,117,117,0.2) 11.21%, rgba(255,255,255,0.2) 36.1%, rgba(117,117,117,0.2) 63.51%), url('/bg-blur.webp'), linear-gradient(0deg, rgba(255,255,255,0.9), rgba(255,255,255,0.9)), linear-gradient(90deg, rgba(240,240,240,0.2) 0%, rgba(255,255,255,0.2) 100%)",
   boxShadow: "0 7px 14px rgba(0,0,0,0.55)",
 
   "@media (max-width: 400px)": {
